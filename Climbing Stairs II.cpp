@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution
+{
+public:
+    int climbStairs(int n, vector<int> &costs)
+    {
+        int a = 0, b = 0, c = 0;
+        for (int i = 0; i < n; i++)
+        {
+            int temp = min({a + 9, b + 4, c + 1}) + costs[i];
+            a = b;
+            b = c;
+            c = temp;
+        }
+
+        return c;
+    }
+};
